@@ -1,0 +1,359 @@
+/* ---------------------------------------------------------------------------
+   Marketing landing page.
+
+   Every rule is scoped under .lp so the marketing type scale and dark hero
+   cannot leak into the application shell, which shares this stylesheet's
+   origin but not its design.
+
+   Palette extends the app's clinical petrol accent rather than introducing a
+   second brand: the product and its landing page should look like one thing.
+   --------------------------------------------------------------------------- */
+
+.lp {
+  --lp-ink: #0d1618;
+  --lp-ink-mid: #4a5c60;
+  --lp-ink-faint: #7a898c;
+  --lp-ground: #ffffff;
+  --lp-ground-alt: #f2f7f7;
+  --lp-line: #dbe4e4;
+  --lp-accent: #0f5f63;
+  --lp-accent-hover: #0b4c50;
+  --lp-accent-bright: #3fa9ad;
+  --lp-accent-soft: #e2efef;
+  --lp-deep: #0b1c1e;
+  --lp-deep-2: #102A2C;
+  --lp-warn: #c98a2e;
+
+  background: var(--lp-ground);
+  color: var(--lp-ink);
+  font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.6;
+  min-height: 100%;
+}
+
+.lp *,
+.lp *::before,
+.lp *::after { box-sizing: border-box; }
+
+.lp h1, .lp h2, .lp h3 { margin: 0; letter-spacing: -0.022em; text-wrap: balance; }
+.lp p { margin: 0; }
+.lp a { color: inherit; text-decoration: none; }
+
+.lp-wrap { width: min(100% - 2.5rem, 1120px); margin-inline: auto; }
+
+.lp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--lp-accent);
+  margin-bottom: 0.85rem;
+}
+
+/* --- buttons -------------------------------------------------------------- */
+
+.lp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.55rem 1.05rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.lp-btn-lg { padding: 0.75rem 1.5rem; font-size: 0.98rem; }
+.lp-btn-primary { background: var(--lp-accent); color: #fff; }
+.lp-btn-primary:hover { background: var(--lp-accent-hover); }
+.lp-btn-outline { border-color: currentColor; color: var(--lp-accent); }
+.lp-btn-outline:hover { background: var(--lp-accent-soft); }
+.lp-btn-quiet { color: var(--lp-ink-mid); }
+.lp-btn-quiet:hover { color: var(--lp-ink); }
+.lp-btn-ghost { border-color: rgba(255, 255, 255, 0.4); color: #fff; }
+.lp-btn-ghost:hover { background: rgba(255, 255, 255, 0.1); }
+.lp a:focus-visible, .lp button:focus-visible { outline: 2px solid var(--lp-accent-bright); outline-offset: 2px; }
+
+/* --- nav ------------------------------------------------------------------ */
+
+.lp-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(11, 28, 30, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.lp-nav-inner { display: flex; align-items: center; gap: 1.5rem; height: 62px; }
+/* Above the breakpoint this wrapper has no box of its own -- its children act
+   as direct flex items of the bar. Below it, it becomes the dropdown panel. */
+.lp-nav-menu { display: contents; }
+.lp-nav-toggle, .lp-nav-scrim { display: none; }
+.lp-brand { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 700; font-size: 0.98rem; color: #fff; }
+.lp-brand-mark {
+  display: grid; place-items: center;
+  width: 25px; height: 25px;
+  border-radius: 5px;
+  background: var(--lp-accent-bright);
+  color: var(--lp-deep);
+  font-size: 0.9rem;
+}
+.lp-nav-links { display: flex; gap: 1.35rem; margin-left: auto; font-size: 0.9rem; color: rgba(255, 255, 255, 0.75); }
+.lp-nav-links a:hover { color: #fff; }
+.lp-nav-cta { display: flex; align-items: center; gap: 0.6rem; }
+.lp-nav .lp-btn-quiet { color: rgba(255, 255, 255, 0.8); }
+.lp-nav .lp-btn-quiet:hover { color: #fff; }
+
+/* --- hero ----------------------------------------------------------------- */
+
+.lp-hero {
+  background:
+    radial-gradient(1100px 460px at 82% -12%, rgba(63, 169, 173, 0.22), transparent 62%),
+    linear-gradient(180deg, var(--lp-deep) 0%, var(--lp-deep-2) 100%);
+  color: #fff;
+  padding: 4.5rem 0 5rem;
+  position: relative;
+  overflow: hidden;
+}
+.lp-hero::after {
+  /* Faint grid, echoing the ruled feel of a clinical chart. */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: radial-gradient(720px 420px at 25% 40%, #000, transparent 75%);
+  pointer-events: none;
+}
+.lp-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 3.25rem;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+.lp-hero .lp-eyebrow { color: var(--lp-accent-bright); }
+.lp-hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.15rem); line-height: 1.08; font-weight: 700; }
+.lp-lede { margin-top: 1.05rem; font-size: 1.06rem; color: rgba(255, 255, 255, 0.78); max-width: 34rem; }
+.lp-hero-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.85rem; }
+.lp-hero-note { margin-top: 1.05rem; font-size: 0.83rem; color: rgba(255, 255, 255, 0.5); }
+
+/* --- product preview ------------------------------------------------------ */
+
+.lp-preview {
+  background: #fbfdfd;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  transform: perspective(1400px) rotateY(-9deg) rotateX(3deg);
+}
+.lp-preview-bar {
+  display: flex; align-items: center; gap: 0.35rem;
+  padding: 0.55rem 0.75rem;
+  background: #e9f0f0;
+  border-bottom: 1px solid #d9e3e3;
+}
+.lp-preview-bar span { width: 8px; height: 8px; border-radius: 50%; background: #c3d0d0; }
+.lp-preview-bar p { margin-left: 0.6rem; font-size: 0.68rem; color: #6d7d80; }
+.lp-preview-body { display: grid; grid-template-columns: 104px 1fr; min-height: 232px; }
+.lp-preview-nav {
+  display: flex; flex-direction: column; gap: 1px;
+  padding: 0.6rem 0.45rem;
+  background: #f2f7f7;
+  border-right: 1px solid #e2eaea;
+}
+.lp-preview-nav span {
+  font-size: 0.66rem; color: #6d7d80;
+  padding: 0.3rem 0.4rem; border-radius: 4px;
+}
+.lp-preview-nav .is-active { background: var(--lp-accent-soft); color: var(--lp-accent); font-weight: 700; }
+.lp-preview-main { padding: 0.85rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.lp-preview-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.45rem; }
+.lp-tile {
+  background: #fff; border: 1px solid #e4ecec; border-radius: 5px;
+  padding: 0.45rem 0.5rem; display: flex; flex-direction: column;
+}
+.lp-tile b { font-size: 1rem; color: var(--lp-ink); font-variant-numeric: tabular-nums; }
+.lp-tile span { font-size: 0.58rem; color: #7d8c8f; }
+.lp-tile-warn b { color: var(--lp-warn); }
+.lp-preview-chart {
+  flex: 1; display: flex; align-items: flex-end; gap: 0.4rem;
+  background: #fff; border: 1px solid #e4ecec; border-radius: 5px; padding: 0.6rem;
+}
+.lp-preview-chart span { flex: 1; background: linear-gradient(180deg, var(--lp-accent-bright), var(--lp-accent)); border-radius: 2px 2px 0 0; }
+
+/* --- stat band ------------------------------------------------------------ */
+
+.lp-band { background: var(--lp-ground-alt); border-bottom: 1px solid var(--lp-line); }
+.lp-band-inner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1.25rem;
+  padding: 2rem 0;
+  text-align: center;
+}
+.lp-band-inner b { display: block; font-size: 1.65rem; font-weight: 700; color: var(--lp-accent); font-variant-numeric: tabular-nums; }
+.lp-band-inner span { font-size: 0.85rem; color: var(--lp-ink-mid); }
+
+/* --- sections ------------------------------------------------------------- */
+
+.lp-section { padding: 4.25rem 0; }
+.lp-section-alt { background: var(--lp-ground-alt); }
+.lp-section-head { max-width: 40rem; margin-bottom: 2.4rem; }
+.lp-section-head h2, .lp-split h2 { font-size: clamp(1.55rem, 3vw, 2.1rem); font-weight: 700; line-height: 1.18; }
+.lp-section-sub { margin-top: 0.85rem; color: var(--lp-ink-mid); font-size: 1rem; }
+
+.lp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 1.1rem; }
+.lp-card {
+  background: var(--lp-ground);
+  border: 1px solid var(--lp-line);
+  border-radius: 8px;
+  padding: 1.35rem;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.lp-card:hover { border-color: var(--lp-accent); transform: translateY(-2px); }
+.lp-card-icon {
+  display: grid; place-items: center;
+  width: 36px; height: 36px;
+  border-radius: 7px;
+  background: var(--lp-accent-soft);
+  color: var(--lp-accent);
+  margin-bottom: 0.9rem;
+}
+.lp-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.35rem; }
+.lp-card p { font-size: 0.9rem; color: var(--lp-ink-mid); }
+
+.lp-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.75rem; align-items: center; }
+.lp-split-reverse > *:first-child { order: 1; }
+
+.lp-roles { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.15rem; }
+.lp-roles li { padding: 1rem 0; border-bottom: 1px solid var(--lp-line); }
+.lp-roles li:last-child { border-bottom: none; }
+.lp-roles h3 { font-size: 0.95rem; font-weight: 700; }
+.lp-roles p { font-size: 0.9rem; color: var(--lp-ink-mid); margin-top: 0.2rem; }
+
+.lp-checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.85rem; }
+.lp-checks li { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.95rem; color: var(--lp-ink-mid); }
+.lp-checks svg { color: var(--lp-accent); flex: none; margin-top: 0.18rem; }
+
+/* --- closing CTA ---------------------------------------------------------- */
+
+.lp-cta {
+  background:
+    radial-gradient(700px 320px at 50% 0%, rgba(63, 169, 173, 0.22), transparent 65%),
+    var(--lp-deep);
+  color: #fff;
+  padding: 4.25rem 0;
+}
+.lp-cta-inner { text-align: center; max-width: 40rem; margin-inline: auto; }
+.lp-cta h2 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); font-weight: 700; }
+.lp-cta p { margin-top: 0.9rem; color: rgba(255, 255, 255, 0.76); }
+.lp-cta-actions { justify-content: center; }
+
+/* --- footer --------------------------------------------------------------- */
+
+.lp-foot { background: var(--lp-deep-2); color: rgba(255, 255, 255, 0.6); padding: 1.75rem 0; }
+.lp-foot-inner { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+.lp-foot nav { display: flex; gap: 1.15rem; font-size: 0.88rem; margin-left: auto; }
+.lp-foot nav a:hover { color: #fff; }
+.lp-foot p { font-size: 0.82rem; width: 100%; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+
+/* --- responsive ----------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .lp-hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .lp-preview { transform: none; }
+  .lp-split-reverse > *:first-child { order: 0; }
+  .lp-section { padding: 3.25rem 0; }
+
+  /* Collapsed menu. The links are moved into a panel rather than hidden --
+     they are the only route to the Modules, Roles and Security sections. */
+  .lp-nav-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin-left: auto;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+  }
+  .lp-nav-toggle:hover { background: rgba(255, 255, 255, 0.1); }
+
+  /* Half the viewport, hung under the toggle on the right rather than spanning
+     the bar. min-width keeps it usable on a 320px handset, where a literal
+     50% would leave no room for the buttons. */
+  .lp-nav-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: auto;
+    width: 50%;
+    min-width: 186px;
+    z-index: 2;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 0.9rem 0 1.1rem;
+    background: var(--lp-deep);
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom-left-radius: 8px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+  }
+  .lp-nav-menu.is-open { display: flex; }
+
+  .lp-nav-menu .lp-nav-links,
+  .lp-nav-menu .lp-nav-cta {
+    width: calc(100% - 2rem);
+    margin-inline: auto;
+  }
+  .lp-nav-menu .lp-nav-links { flex-direction: column; gap: 0; font-size: 0.95rem; }
+  .lp-nav-menu .lp-nav-links a {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  /* Side by side, they would each get ~65px inside a half-width panel. */
+  .lp-nav-menu .lp-nav-cta { flex-direction: column; gap: 0.5rem; }
+  .lp-nav-menu .lp-nav-cta .lp-btn { flex: none; width: 100%; }
+
+  /* Now that the panel leaves most of the page visible, tapping beside it is
+     the obvious way to dismiss it. */
+  .lp-nav-scrim {
+    display: block;
+    position: fixed;
+    inset: 62px 0 0;
+    z-index: 1;
+    background: rgba(6, 16, 17, 0.45);
+  }
+}
+
+@media (max-width: 560px) {
+  .lp-hero { padding: 3rem 0 3.25rem; }
+  .lp-section, .lp-cta { padding: 2.75rem 0; }
+  .lp-wrap { width: min(100% - 1.75rem, 1120px); }
+  .lp-hero-actions .lp-btn, .lp-cta-actions .lp-btn { width: 100%; }
+  .lp-band-inner { grid-template-columns: repeat(2, 1fr); gap: 1rem; padding: 1.6rem 0; }
+  .lp-card { padding: 1.1rem; }
+  /* Four preview tiles across is unreadable at this width. */
+  .lp-preview-tiles { grid-template-columns: repeat(2, 1fr); }
+  .lp-preview-body { grid-template-columns: 88px 1fr; }
+  .lp-foot nav { margin-left: 0; flex-wrap: wrap; gap: 0.85rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-card:hover { transform: none; }
+  .lp * { transition: none !important; }
+}
